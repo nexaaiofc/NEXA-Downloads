@@ -1,0 +1,321 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEXA — Your Personal AI</title>
+<meta name="description" content="NEXA, kişisel yapay zekâ asistanın. Akıllı sohbet, internet araması ve sesli asistan özellikleri.">
+
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg: #080d18;
+  --panel: #101a2b;
+  --blue: #3987ff;
+  --cyan: #55d5ff;
+  --text: #f2f6ff;
+  --muted: #9aa9c2;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  overflow-x: hidden;
+}
+
+nav {
+  height: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 1150px;
+  margin: auto;
+  padding: 0 25px;
+}
+
+.logo {
+  font-size: 25px;
+  font-weight: 800;
+  letter-spacing: 4px;
+  color: white;
+}
+
+.logo span { color: var(--cyan); }
+
+nav a {
+  color: var(--muted);
+  text-decoration: none;
+  margin-left: 28px;
+  font-size: 14px;
+  transition: .2s;
+}
+
+nav a:hover { color: white; }
+
+.hero {
+  min-height: 650px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 80px 20px;
+  position: relative;
+  overflow: hidden;
+}
+
+.glow {
+  position: absolute;
+  width: 500px;
+  height: 500px;
+  background: #176aff;
+  filter: blur(170px);
+  opacity: .22;
+  border-radius: 50%;
+  top: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.hero-content { position: relative; max-width: 850px; }
+
+.tag {
+  display: inline-block;
+  border: 1px solid #294b79;
+  background: #10213a;
+  color: var(--cyan);
+  border-radius: 30px;
+  padding: 9px 18px;
+  font-size: 12px;
+  letter-spacing: 2px;
+  margin-bottom: 28px;
+}
+
+h1 {
+  font-size: clamp(48px, 9vw, 88px);
+  line-height: 1.05;
+  letter-spacing: -4px;
+}
+
+h1 span {
+  background: linear-gradient(90deg, #55d5ff, #3987ff);
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.hero p {
+  color: var(--muted);
+  font-size: 18px;
+  line-height: 1.8;
+  max-width: 620px;
+  margin: 25px auto 35px;
+}
+
+.buttons {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  padding: 16px 27px;
+  border-radius: 10px;
+  text-decoration: none;
+  font-weight: bold;
+  transition: .25s;
+}
+
+.primary {
+  color: white;
+  background: linear-gradient(110deg, #2677ff, #39baff);
+  box-shadow: 0 8px 35px #2677ff44;
+}
+
+.primary:hover { transform: translateY(-4px); }
+
+.secondary {
+  color: white;
+  border: 1px solid #34445e;
+  background: #111b2b;
+}
+
+.secondary:hover { background: #1b2b42; }
+
+.section {
+  max-width: 1100px;
+  margin: auto;
+  padding: 85px 25px;
+}
+
+.section-title {
+  text-align: center;
+  font-size: 36px;
+  margin-bottom: 15px;
+}
+
+.section-subtitle {
+  color: var(--muted);
+  text-align: center;
+  margin-bottom: 45px;
+  line-height: 1.7;
+}
+
+.features {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 18px;
+}
+
+.feature {
+  background: linear-gradient(145deg, #121e31, #0c1422);
+  border: 1px solid #22334d;
+  border-radius: 16px;
+  padding: 28px;
+  transition: .25s;
+}
+
+.feature:hover {
+  transform: translateY(-5px);
+  border-color: #3987ff;
+}
+
+.feature-icon {
+  font-size: 30px;
+  margin-bottom: 20px;
+}
+
+.feature h3 { margin-bottom: 12px; }
+
+.feature p {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.download {
+  text-align: center;
+  background: linear-gradient(145deg, #102443, #0d1728);
+  border: 1px solid #24466f;
+  border-radius: 22px;
+  padding: 65px 25px;
+}
+
+.download p {
+  color: var(--muted);
+  margin: 18px auto 28px;
+  line-height: 1.8;
+  max-width: 650px;
+}
+
+.requirements {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.9;
+  margin-top: 25px;
+}
+
+footer {
+  border-top: 1px solid #1b2a40;
+  padding: 30px 20px;
+  text-align: center;
+  color: #71819b;
+  font-size: 13px;
+}
+
+@media(max-width:600px) {
+  nav { height: 65px; }
+  nav a { margin-left: 12px; font-size: 12px; }
+  h1 { letter-spacing: -2px; }
+  .hero { min-height: 570px; }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <div class="logo">NE<span>X</span>A</div>
+  <div>
+    <a href="#features">Özellikler</a>
+    <a href="#download">İndir</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="glow"></div>
+  <div class="hero-content">
+    <div class="tag">PERSONAL AI ASSISTANT</div>
+    <h1>Your Personal<br><span>AI.</span></h1>
+    <p>
+      Daha akıllı. Daha özgür. Daha kişisel.
+      NEXA ile yapay zekâyı kendi bilgisayarına taşı.
+    </p>
+    <div class="buttons">
+      <a class="btn primary" href="https://github.com/bgbub09-beep/NEXA-Downloads/releases/tag/v1.0.0" target="_blank" rel="noopener">↓ NEXA'yı İndir</a>
+      <a class="btn secondary" href="#features">Keşfet</a>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="features">
+  <h2 class="section-title">NEXA neler yapabilir?</h2>
+  <p class="section-subtitle">Günlük işlerini kolaylaştırmak için tasarlandı.</p>
+
+  <div class="features">
+    <div class="feature">
+      <div class="feature-icon">✦</div>
+      <h3>Akıllı Sohbet</h3>
+      <p>Yerel yapay zekâ modeliyle sorular sor, fikirler üret ve sohbet et.</p>
+    </div>
+
+    <div class="feature">
+      <div class="feature-icon">⌕</div>
+      <h3>İnternet Araması</h3>
+      <p>İnternette bilgi ara ve güncel konular hakkında cevaplar al.</p>
+    </div>
+
+    <div class="feature">
+      <div class="feature-icon">♫</div>
+      <h3>Sesli Asistan</h3>
+      <p>Mikrofonla konuş ve NEXA ile sesli etkileşim kur.</p>
+    </div>
+
+    <div class="feature">
+      <div class="feature-icon">◷</div>
+      <h3>Konuşma Geçmişi</h3>
+      <p>Önceki sohbetlerine geri dön ve kaldığın yerden devam et.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="download">
+  <div class="download">
+    <div class="tag">WINDOWS RELEASE</div>
+    <h2 class="section-title">NEXA'yı keşfet.</h2>
+    <p>
+      NEXA'nın Windows sürümünü GitHub üzerinden inceleyebilir
+      ve kurulum dosyasını indirebilirsin.
+    </p>
+    <a class="btn primary" href="https://github.com/bgbub09-beep/NEXA-Downloads/releases/tag/v1.0.0" target="_blank" rel="noopener">Windows için indir →</a>
+
+    <div class="requirements">
+      Windows 10/11 · 64-bit<br>
+      Not: NEXA'nın yerel yapay zekâ ve sesli asistan özellikleri için
+      Ollama, gerekli model ve Whisper bileşenlerinin ayrıca kurulması gerekir.
+    </div>
+  </div>
+</section>
+
+<footer>
+  © 2026 NEXA. All rights reserved.
+  <br><br>
+  Built for a smarter experience.
+</footer>
+
+</body>
+</html>
